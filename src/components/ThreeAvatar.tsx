@@ -187,7 +187,7 @@ export const ThreeAvatar: React.FC = () => {
     });
 
     // 3. Lighting Setup
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
     scene.add(ambientLight);
 
     // Cyan highlight on the left
@@ -199,11 +199,6 @@ export const ThreeAvatar: React.FC = () => {
     const purpleLight = new THREE.PointLight(0xa855f7, 6, 15);
     purpleLight.position.set(2.5, -1.5, 1.5);
     scene.add(purpleLight);
-
-    // White cursor-following light
-    const cursorLight = new THREE.PointLight(0xffffff, 5, 8);
-    cursorLight.position.set(0, 0, 2);
-    scene.add(cursorLight);
 
     // 4. Holographic Platform Ring
     const ringGeo = new THREE.RingGeometry(1.2, 1.25, 64);
@@ -331,9 +326,7 @@ export const ThreeAvatar: React.FC = () => {
       const ringOuterScale = 1.0 - Math.sin(time * 1.5) * 0.06;
       ringOuter.scale.set(ringOuterScale, ringOuterScale, 1);
 
-      // Spot light cursor tracking
-      cursorLight.position.x = mouse.x * 3.5;
-      cursorLight.position.y = mouse.y * 3.5;
+
 
       // Drift particle coordinates
       const posArr = particleGeo.attributes.position.array as Float32Array;
